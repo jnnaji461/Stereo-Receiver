@@ -1,7 +1,10 @@
-
-
-
-
+/*
+Programme name:  stereo_receiver.cpp
+Author: Judith Nnaji
+Date:11/8/2025
+Purpose: The programe demonstrates how to use classes, objects, mutator and accessor methods, and exception handling in C++. 
+The program features a Stereo Receiver class that represents a real-life stereo system, including details like manufacturer, model, wattage, channel count, volume, band, frequency, equalizer settings, and Bluetooth support.
+*/
 
 #include <iostream>
 #include <string>
@@ -33,10 +36,10 @@ public:
             throw invalid_argument("Manufacturer, Model, or Serial Number not provided.");
         }
         if (watt <= 0 || watt > 2000) {
-            throw invalid_argument("Invalid Value – Wattage must be between 1-2000 watts.");
+            throw invalid_argument("Invalid Value â€“ Wattage must be between 1-2000 watts.");
         }
         if (channels <= 0 || channels > 12) {
-            throw invalid_argument("Invalid Value – Number of Channels must be between 1-12.");
+            throw invalid_argument("Invalid Value â€“ Number of Channels must be between 1-12.");
         }
 
         manufacturer = man;
@@ -75,7 +78,7 @@ public:
 
     void setVolume(int vol) {
         if (vol < 0 || vol > 10) {
-            throw invalid_argument("Invalid Value – Volume must be between 0 and 10.");
+            throw invalid_argument("Invalid Value â€“ Volume must be between 0 and 10.");
         }
         volume = vol;
         cout << "Volume set to: " << volume << endl;
@@ -83,7 +86,7 @@ public:
 
     void setBand(const string& b) {
         if (b != "AM" && b != "FM") {
-            throw invalid_argument("Invalid Value – Band must be 'AM' or 'FM'.");
+            throw invalid_argument("Invalid Value â€“ Band must be 'AM' or 'FM'.");
         }
         band = b;
         cout << "Band set to: " << band << endl;
@@ -93,11 +96,11 @@ public:
         // Use current band for validation
         if (band == "AM") {
             if (freq < 530.0 || freq > 1700.0)
-                throw invalid_argument("Invalid Frequency – AM range is 530–1700 kHz.");
+                throw invalid_argument("Invalid Frequency â€“ AM range is 530â€“1700 kHz.");
         }
         else if (band == "FM") {
             if (freq < 88.0 || freq > 108.0)
-                throw invalid_argument("Invalid Frequency – FM range is 88.0–108.0 MHz.");
+                throw invalid_argument("Invalid Frequency â€“ FM range is 88.0â€“108.0 MHz.");
         }
         frequency = freq;
         cout << "Frequency set to: " << fixed << setprecision(1) << frequency
@@ -120,7 +123,7 @@ public:
             }
         }
         if (!valid) {
-            throw invalid_argument("Invalid Value – Equalizer must be Rock, Jazz, Classical, Pop, or Flat.");
+            throw invalid_argument("Invalid Value â€“ Equalizer must be Rock, Jazz, Classical, Pop, or Flat.");
         }
     }
 
@@ -253,7 +256,7 @@ int main() {
         }
     }
 
-    // Change frequency - THIS IS THE FIXED PART
+    // Change frequency 
     bool freqUpdated = false;
     while (!freqUpdated) {
         try {
@@ -309,4 +312,5 @@ int main() {
 
     cout << "\nProgram ended successfully.\n";
     return 0;
+
 }
